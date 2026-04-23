@@ -1,0 +1,42 @@
+.legend {
+  position: fixed;
+  bottom: 60px;
+  left: 16px;
+  z-index: 20;
+  background: rgba(12, 12, 20, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-width: 150px;
+}
+
+.title {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    #6a0dad,
+    #9b27af,
+    #c2185b,
+    #e65100,
+    #f9a825,
+    #76ff03
+  );
+  margin-bottom: 5px;
+}
+
+.labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  font-variant-numeric: tabular-nums;
+}
