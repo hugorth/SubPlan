@@ -3,7 +3,6 @@ import { Source, Layer, useMap } from 'react-map-gl/maplibre';
 import useMapStore from '../../store/useMapStore';
 import { TIME_BANDS, fetchRoute } from '../../hooks/useNavitia';
 
-// MapLibre match expression for band colors
 function bandColorExpression() {
   const expr = ['match', ['get', 'bandIndex']];
   TIME_BANDS.forEach((band, i) => {
@@ -17,7 +16,6 @@ export default function IsochroneLayer() {
   const { isochrones, origin, setRoute, setRouteLoading } = useMapStore();
   const { current: map } = useMap();
 
-  // Handle click via map events
   const handleLayerClick = useCallback(
     async (evt) => {
       if (!origin || !evt.features?.length) return;
@@ -46,7 +44,6 @@ export default function IsochroneLayer() {
     return () => map.off('click', 'isochrone-fill', handleLayerClick);
   }, [map, handleLayerClick]);
 
-  // Cursor pointer on hover
   useEffect(() => {
     if (!map) return;
     const enter = () => (map.getCanvas().style.cursor = 'pointer');

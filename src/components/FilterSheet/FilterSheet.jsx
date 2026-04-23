@@ -22,9 +22,7 @@ export default function FilterSheet() {
   const { filters, toggleAgency, toggleMode } = useMapStore();
 
   return (
-    <>
-      {/* Pull handle pill */}
-      <button className={styles.handle} onClick={() => setOpen((v) => !v)} aria-label="Filtres">
+    <><button className={styles.handle} onClick={() => setOpen((v) => !v)} aria-label="Filtres">
         <span className={styles.pill} />
         <span className={styles.handleLabel}>Filtres &amp; Agences</span>
         <motion.span

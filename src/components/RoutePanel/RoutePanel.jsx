@@ -5,7 +5,7 @@ import styles from './RoutePanel.module.css';
 
 const MODE_COLORS = {
   walking: '#9ca3af',
-  'public_transport': null, // use line color
+  'public_transport': null,
   transfer: '#6b7280',
   waiting: '#374151',
   street_network: '#9ca3af',
@@ -14,7 +14,7 @@ const MODE_COLORS = {
 
 const PHYSICAL_MODE_COLORS = {
   Metro:         '#FF6600',
-  RapidTransit:  '#0069B4', // RER
+  RapidTransit:  '#0069B4',
   Bus:           '#5C9E31',
   Tramway:       '#9B59B6',
   Ferry:         '#16A085',
@@ -36,7 +36,6 @@ function formatDist(meters) {
 
 function formatTime(isoStr) {
   if (!isoStr) return '';
-  // Navitia returns "20260319T173000" format
   const t = isoStr.replace(/(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})/, '$4:$5');
   return t;
 }
@@ -60,7 +59,6 @@ function SectionRow({ section }) {
 
   if (type === 'public_transport') {
     const pm = display_informations?.physical_mode ?? '';
-    // On utilise la VRAIE couleur de la ligne renvoyée par l'API IDF Mobilités (ex: Violet '#4C3B78' pour la 4)
     const exactHex = display_informations?.color;
     const lineColor = exactHex ? `#${exactHex}` : (PHYSICAL_MODE_COLORS[pm.replace('Physical Mode: ', '')] ?? '#888');
     

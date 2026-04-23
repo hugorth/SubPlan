@@ -3,10 +3,8 @@ import axios from 'axios';
 import useMapStore from '../store/useMapStore';
 
 const NAVITIA_BASE = 'https://prim.iledefrance-mobilites.fr/marketplace/v2/navitia';
-// Free Navitia token — sign up at navitia.io (free, no credit card)
 const TOKEN = import.meta.env.VITE_NAVITIA_TOKEN;
 
-// Time bands in seconds → label
 export const TIME_BANDS = [
   { duration: 600,  label: '10 min',  color: '#6a0dad' },
   { duration: 1200, label: '20 min',  color: '#9b27af' },
@@ -19,8 +17,8 @@ export const TIME_BANDS = [
 function buildForbiddenUris(filters) {
   const forbidden = [];
   const { agencies, modes } = filters;
-  if (!agencies.ratp)   forbidden.push('network:OIF:101'); // RATP
-  if (!agencies.sncf)   forbidden.push('network:OIF:102'); // SNCF Transilien
+  if (!agencies.ratp)   forbidden.push('network:OIF:101');
+  if (!agencies.sncf)   forbidden.push('network:OIF:102');
   if (!modes.metro)     forbidden.push('physical_mode:Metro');
   if (!modes.bus)       forbidden.push('physical_mode:Bus');
   if (!modes.rer)       forbidden.push('physical_mode:RapidTransit');
@@ -62,7 +60,6 @@ export function useNavitiaIsochrones() {
           )
         );
 
-        // Build a GeoJSON FeatureCollection from all bands
         const features = results.flatMap((res, i) => {
           const geojson = res.data?.isochrones?.[0]?.geojson;
           if (!geojson) return [];

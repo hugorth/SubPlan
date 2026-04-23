@@ -7,7 +7,6 @@ import IsochroneLayer from './IsochroneLayer';
 import RouteLayer from './RouteLayer';
 import styles from './MapView.module.css';
 
-// Style de base (Dark) sans bâtiment par défaut
 const DARK_STYLE = 'https://tiles.openfreemap.org/styles/dark';
 
 export default function MapView() {
@@ -24,8 +23,6 @@ export default function MapView() {
   const handleClick = useCallback(
     async (evt) => {
       if (!origin) return;
-      // Don't trigger if they clicked on the isochrone directly (it's handled in IsochroneLayer)
-      // or if they click near the origin
       const { lng, lat } = evt.lngLat;
       setRouteLoading(true);
       try {

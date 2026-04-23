@@ -46,8 +46,7 @@
 
 .sheet {
   position: fixed;
-  bottom: 44px; /* above handle */
-  left: 0;
+  bottom: 44px;left: 0;
   right: 0;
   z-index: 29;
   background: rgba(14, 14, 24, 0.96);

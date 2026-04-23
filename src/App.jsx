@@ -8,7 +8,6 @@ import { useNavitiaIsochrones } from './hooks/useNavitia';
 import useMapStore from './store/useMapStore';
 import styles from './App.module.css';
 
-// Component that triggers isochrone fetching reactively
 function IsochroneController() {
   useNavitiaIsochrones();
   return null;
@@ -19,10 +18,7 @@ export default function App() {
 
   return (
     <div className={styles.app}>
-      <IsochroneController />
-
-      {/* Floating header */}
-      <header className={styles.header}>
+      <IsochroneController /><header className={styles.header}>
         <div className={styles.city}>Paris</div>
         {!origin ? (
           <div className={styles.hint}>
@@ -33,17 +29,8 @@ export default function App() {
             Touchez un point sur la carte pour voir l'itinéraire
           </div>
         )}
-      </header>
-
-      {/* Full screen map */}
-      <MapView />
-
-      {/* Overlays */}
-      <LoadingOverlay />
-      <Legend />
-
-      {/* Bottom sheets */}
-      <RoutePanel />
+      </header><MapView /><LoadingOverlay />
+      <Legend /><RoutePanel />
       <FilterSheet />
     </div>
   );

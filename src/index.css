@@ -24,10 +24,7 @@ body {
 button {
   font-family: inherit;
   cursor: pointer;
-}
-
-/* MapLibre overrides */
-.maplibregl-ctrl-attrib {
+}.maplibregl-ctrl-attrib {
   display: none !important;
 }
 

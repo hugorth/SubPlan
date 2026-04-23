@@ -1,17 +1,12 @@
 import { create } from 'zustand';
 
 const useMapStore = create((set) => ({
-  // Origin point tapped by user
   origin: null,
-  // GeoJSON with isochrone polygons
   isochrones: null,
-  // Loading states
   isochroneLoading: false,
   routeLoading: false,
-  // Selected route legs
   route: null,
   routeDestination: null,
-  // Filter state
   filters: {
     agencies: {
       ratp: true,
@@ -27,7 +22,6 @@ const useMapStore = create((set) => ({
     },
   },
 
-  // Actions
   setOrigin: (origin) => set({ origin, isochrones: null, route: null }),
   setIsochrones: (isochrones) => set({ isochrones }),
   setRoute: (route, destination) => set({ route, routeDestination: destination }),
@@ -44,7 +38,6 @@ const useMapStore = create((set) => ({
           [key]: !state.filters.agencies[key],
         },
       },
-      // Reset isochrones when filter changes
       isochrones: null,
     })),
 
